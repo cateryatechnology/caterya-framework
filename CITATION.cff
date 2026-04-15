@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use CATERYA Framework in your research, please cite it."
+type: software
+title: "CATERYA Framework v2.0: Physics-Inspired Ethical AI Evaluation"
+authors:
+  - family-names: "HH"
+    given-names: "Ary"
+    alias: "Ary HH (Caterya Technology)"
+    email: cateryatechnology@proton.me
+    orcid: ""
+version: 2.0.0
+date-released: "2025-01-01"
+license: Apache-2.0
+repository-code: "https://github.com/CateryaTechnology/caterya-framework"
+url: "https://cateryatechnology.github.io/caterya-framework"
+doi: ""
+keywords:
+  - ethical-ai
+  - fairness
+  - bias
+  - explainability
+  - quantum-ai
+  - blockchain
+  - trustworthy-ai
+  - open-source
+  - Indonesia
+abstract: >
+  CATERYA (Comprehensive AI Transparency, Ethics, Robustness, and Yielding
+  Accountability) Framework v2.0 is a physics-inspired open-source framework
+  for ethical AI evaluation. It models bias as local minima in a fairness
+  energy landscape, uses the Golden Triangle (Entropy × Symmetry × Information)
+  to compute a single composite CATERYA Open Score (0.0–1.0), and provides
+  quantum-ready and blockchain-verified evaluation capabilities.

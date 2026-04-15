@@ -1,0 +1,78 @@
+version: "3.9"
+
+services:
+  caterya-api:
+    build: .
+    image: cateryatech/caterya:2.0
+    container_name: caterya-api
+    ports:
+      - "8000:8000"
+    environment:
+      - CATERYA_ENV=production
+      - REDIS_URL=redis://redis:6379/0
+      - OTLP_ENDPOINT=http://otel-collector:4317
+    depends_on:
+      - redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/v2/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  caterya-streamlit:
+    build: .
+    container_name: caterya-dashboard
+    command: ["streamlit", "run", "examples/streamlit/dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    depends_on:
+      - caterya-api
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: caterya-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: caterya-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docs/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: caterya-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=caterya2026
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  ipfs:
+    image: ipfs/go-ipfs:latest
+    container_name: caterya-ipfs
+    ports:
+      - "4001:4001"
+      - "5001:5001"
+      - "8080:8080"
+    volumes:
+      - ipfs-data:/data/ipfs
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  grafana-data:
+  ipfs-data:
